@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafét' Téranga - Accueil</title>
+  <style>
+/* ==========================================================================
+   Cafét' Téranga — style.css
+   Palette : terre/bissap chaud, sable, vert palmier, encre
+   ========================================================================== */
+
+:root {
+  --color-bissap:     #A33B20;   /* rouge-brique, couleur du bissap */
+  --color-bissap-dark: #7E2B14;
+  --color-sable:       #F7EFE1;  /* fond chaud, sable clair */
+  --color-sable-deep:  #EFE2C9;
+  --color-palmier:     #2F6E4F;  /* vert profond, accent */
+  --color-encre:       #2A211B;  /* texte principal, brun très foncé */
+  --color-muted:       #6B5F54;
+  --color-white:       #FFFFFF;
+
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+
+  --radius-card: 14px;
+  --shadow-soft: 0 12px 30px rgba(42, 33, 27, 0.10);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-sable);
+  color: var(--color-encre);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  color: var(--color-bissap-dark);
+}
+
+h1 { font-size: clamp(2rem, 4vw, 3rem); }
+h2 { font-size: clamp(1.4rem, 2.5vw, 1.9rem); }
+h3 { font-size: 1.2rem; }
+
+p { margin: 0 0 1em; }
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-palmier);
+  margin-bottom: 0.6em;
+}
+
+.muted { color: var(--color-muted); font-size: 0.92rem; }
+
+.btn {
+  display: inline-block;
+  padding: 0.75em 1.6em;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:focus-visible {
+  outline: 3px solid var(--color-palmier);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background-color: var(--color-bissap);
+  color: var(--color-white);
+  box-shadow: var(--shadow-soft);
+}
+.btn-primary:hover { background-color: var(--color-bissap-dark); }
+
+.btn-ghost {
+  background-color: transparent;
+  border-color: var(--color-encre);
+  color: var(--color-encre);
+}
+.btn-ghost:hover { background-color: var(--color-encre); color: var(--color-white); }
+
+.site-header {
+  background-color: var(--color-white);
+  border-bottom: 1px solid rgba(42,33,27,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: relative;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--color-encre);
+}
+
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: var(--color-bissap);
+  color: var(--color-white);
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 1.8rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.4em 0.1em;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  color: var(--color-bissap);
+  border-bottom-color: var(--color-bissap);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-encre);
+  border-radius: 2px;
+}
+
+.hero {
+  position: relative;
+  min-height: 64vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.hero-image { position: absolute; inset: 0; }
+.hero-image img { width: 100%; height: 100%; object-fit: cover; }
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(42,33,27,0.05) 0%, rgba(42,33,27,0.78) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: var(--color-white);
+  padding: 3rem 1.5rem 3.2rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-content .eyebrow { color: #F2C9A1; }
+.hero-content h1 { color: var(--color-white); max-width: 14ch; }
+.hero-sub { max-width: 38ch; font-size: 1.05rem; color: rgba(255,255,255,0.9); }
+
+.hero-actions { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-top: 1.2rem; }
+.hero-actions .btn-ghost { border-color: rgba(255,255,255,0.7); color: var(--color-white); }
+.hero-actions .btn-ghost:hover { background-color: var(--color-white); color: var(--color-encre); }
+
+/* Optimisation de la bannière dynamique pour éviter un bloc vert vide au chargement */
+.welcome-banner {
+  background-color: var(--color-palmier);
+  color: var(--color-white);
+  text-align: center;
+  padding: 0.9rem 1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.welcome-banner:empty { 
+  display: none; 
+}
+
+.intro {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.intro-stats { display: grid; gap: 1.4rem; }
+.stat {
+  background-color: var(--color-white);
+  border-radius: var(--radius-card);
+  padding: 1.2rem 1.4rem;
+  box-shadow: var(--shadow-soft);
+}
+.stat-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--color-bissap);
+  font-weight: 700;
+}
+.stat-label { font-size: 0.88rem; color: var(--color-muted); }
+
+.cta-strip {
+  background-color: var(--color-sable-deep);
+  text-align: center;
+  padding: 3rem 1.5rem;
+}
+.cta-strip p {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin-bottom: 1.1rem;
+  color: var(--color-encre);
+}
+
+.site-footer { background-color: var(--color-encre); color: rgba(255,255,255,0.75); margin-top: 2rem; }
+.footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.6rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 860px) { .intro { grid-template-columns: 1fr; } }
+
+@media (max-width: 700px) {
+  .nav-toggle { display: flex; }
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--color-white);
+    border-bottom: 1px solid rgba(42,33,27,0.08);
+    box-shadow: var(--shadow-soft);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+  }
+  .main-nav.open { max-height: 320px; }
+  .main-nav ul { flex-direction: column; padding: 1rem 1.5rem 1.4rem; gap: 0.9rem; }
+  .hero { min-height: 56vh; }
+}
+
+@media (max-width: 480px) {
+  .header-inner { padding: 0.8rem 1.1rem; }
+}
+
+.preview-note {
+  background: #2A211B;
+  color: #F7EFE1;
+  text-align: center;
+  font-size: 0.82rem;
+  padding: 0.5rem;
+}
+  </style>
+</head>
+<body>
+
+  <div class="preview-note">Aperçu — page d'accueil (index.html) · les autres pages (Menu, À propos, Contact) sont dans des artefacts séparés</div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark">CT</span>
+        <span class="logo-text">Cafét' <strong>Téranga</strong></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu de navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="#" class="active">Accueil</a></li>
+          <li><a href="#">Menu</a></li>
+          <li><a href="#">À propos</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=1600&q=80" alt="Salle de la cafétéria universitaire">
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">Campus &mdash; Pause déjeuner</p>
+        <h1>La Téranga commence à table.</h1>
+        <p class="hero-sub">Plats locaux, prix étudiants, et une équipe qui vous connaît par votre prénom.</p>
+        <div class="hero-actions">
+          <a href="#" class="btn btn-primary">Voir le menu</a>
+          <a href="#" class="btn btn-ghost">Horaires &amp; infos</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="welcomeMessage" class="welcome-banner" aria-live="polite"></section>
+
+    <section class="intro">
+      <div class="intro-text">
+        <h2>Notre cafétéria</h2>
+        <p>Téranga signifie hospitalité en wolof, et c'est exactement ce que nous servons à chaque plateau. Depuis le campus, notre cafétéria prépare chaque jour des plats sénégalais et internationaux, pensés pour des journées d'étudiants bien remplies : copieux, abordables, et prêts rapidement entre deux cours.</p>
+        <p>Que vous veniez pour un thiéboudienne du midi ou un café rapide avant un examen, l'équipe de la Cafét' Téranga vous accueille du lundi au samedi.</p>
+      </div>
+      <div class="intro-stats">
+        <div class="stat">
+          <span class="stat-num">6j/7</span>
+          <span class="stat-label">d'ouverture</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">+12</span>
+          <span class="stat-label">plats &amp; boissons</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">3</span>
+          <span class="stat-label">formules : sur place, à emporter, livraison</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-strip">
+      <p>Envie de découvrir ce qu'il y a au menu aujourd'hui ?</p>
+      <a href="#" class="btn btn-primary">Consulter le menu complet</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; <span id="footerYear"></span> Cafét' Téranga &mdash; Cafétéria universitaire</p>
+      <p id="footerDate" class="footer-date"></p>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Message de bienvenue personnalisé selon l'heure
+    var banner = document.getElementById("welcomeMessage");
+    var heure = new Date().getHours();
+    var salutation = heure < 12 ? "Bonjour" : (heure < 18 ? "Bon après-midi" : "Bonsoir");
+    banner.textContent = salutation + " et bienvenue sur le site de la Cafétéria Universitaire Téranga !";
+
+    // 2. Année automatique pour le copyright
+    document.getElementById("footerYear").textContent = new Date().getFullYear();
+
+    // 3. Affichage optimisé de la date complète en français natif
+    var now = new Date();
+    var options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById("footerDate").textContent = "Aujourd'hui : " + now.toLocaleDateString('fr-FR', options);
+
+    // 4. Gestion de l'ouverture du menu mobile et accessibilité ARIA
+    document.getElementById("navToggle").addEventListener("click", function() {
+      var nav = document.getElementById("mainNav");
+      nav.classList.toggle("open");
+      
+      var isOpen = nav.classList.contains("open");
+      this.setAttribute("aria-expanded", isOpen);
+    });
+  </script>
+</body>
+</html>
